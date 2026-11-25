@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 /**
  * Representa um material perigoso encontrado
@@ -21,7 +21,7 @@ public class MaterialPerigoso extends Artefacto {
      * @param valorCientifico valor cientifico
      * @param nivelPerigo nivel de perigo
      */
-    public MaterialPerigoso(String id, String descricao,
+    public MaterialPerigoso(int id, String descricao,
                             double peso, double valorCientifico,
                             int nivelPerigo) {
 

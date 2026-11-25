@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -13,10 +13,9 @@ import java.util.Map;
  *
  * Cada sala pode conter varios artefactos.
  */
-public class Sala {
+public class Sala extends Entidade {
 
     // Atributos do UML
-    private final String id;
     private String codigo;
     private String tipoZona;
     private Integer novaAttr;
@@ -25,7 +24,7 @@ public class Sala {
     private LocalDate dataDetecao;
 
     // Artefactos existentes na sala
-    private final Map<String, Artefacto> artefactos;
+    private final Map<Integer, Artefacto> artefactos;
 
     /**
      * Construtor da classe Sala.
@@ -38,11 +37,12 @@ public class Sala {
      * @param nivelPerigo nivel de perigo
      * @param dataDetecao data de detecao
      */
-    public Sala(String id, String codigo, String tipoZona,
+    public Sala(int id, String descricao, String codigo, String tipoZona,
                 Integer novaAttr, int nivelSeguranca,
                 double nivelPerigo, LocalDate dataDetecao) {
+        super(id, descricao);
 
-        if (id == null || id.isBlank()) {
+        if (id < 0) {
             throw new IllegalArgumentException("ID invalido.");
         }
 
@@ -66,7 +66,6 @@ public class Sala {
             throw new IllegalArgumentException("Data de detecao invalida.");
         }
 
-        this.id = id;
         this.codigo = codigo;
         this.tipoZona = tipoZona;
         this.novaAttr = novaAttr;
@@ -77,10 +76,6 @@ public class Sala {
     }
 
     // Getters
-
-    public String getId() {
-        return id;
-    }
 
     public String getCodigo() {
         return codigo;
@@ -172,9 +167,9 @@ public class Sala {
      *
      * @param id identificador do artefacto
      */
-    public void removerArtefacto(String id) {
+    public void removerArtefacto(int id) {
 
-        if (id == null || id.isBlank()) {
+        if (id < 0) {
             throw new IllegalArgumentException("ID invalido.");
         }
 
@@ -199,7 +194,7 @@ public class Sala {
     @Override
     public String toString() {
         return "Sala{" +
-                "id='" + id + '\'' +
+                "id='" + super.getId() + '\'' +
                 ", codigo='" + codigo + '\'' +
                 ", tipoZona='" + tipoZona + '\'' +
                 ", nivelSeguranca=" + nivelSeguranca +

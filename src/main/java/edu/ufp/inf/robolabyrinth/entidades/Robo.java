@@ -1,18 +1,20 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 /**
  * Representa um robo do sistema RoboLabyrinth.
  *
  * Esta classe serve de base aos diferentes tipos de robos.
  */
-public class Robo {
+public class Robo extends Entidade {
+
+    public enum RoboType {TRANSPORTADOR, EXPLORDOR }
 
     // Atributos
     private String nome;
-    private final String id;
     private double nivelBateria;
     private String estadoOperacional;
+    private RoboType robotType;
 
     /**
      * Construtor da classe Robo.
@@ -22,14 +24,15 @@ public class Robo {
      * @param nivelBateria nivel atual da bateria (0 a 100)
      * @param estadoOperacional estado atual do robo
      */
-    public Robo(String nome, String id, double nivelBateria,
+    public Robo(int id, String descricao, String nome, double nivelBateria,
                 String estadoOperacional) {
+        super(id, descricao);
 
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Nome invalido.");
         }
 
-        if (id == null || id.isBlank()) {
+        if (id < 0) {
             throw new IllegalArgumentException("ID invalido.");
         }
 
@@ -51,10 +54,6 @@ public class Robo {
 
     public String getNome() {
         return nome;
-    }
-
-    public String getId() {
-        return id;
     }
 
     public double getNivelBateria() {

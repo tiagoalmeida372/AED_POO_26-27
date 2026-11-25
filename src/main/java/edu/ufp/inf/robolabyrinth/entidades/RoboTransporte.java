@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 /**
  * Representa um robo especializado no transporte
@@ -21,12 +21,12 @@ public class RoboTransporte extends Robo {
      * @param estadoOperacional estado atual
      * @param roboTransporte atributo especifico do transporte
      */
-    public RoboTransporte(String nome, String id,
+    public RoboTransporte(int id, String descricao, String nome,
                           double nivelBateria,
                           String estadoOperacional,
                           int roboTransporte) {
 
-        super(nome, id, nivelBateria, estadoOperacional);
+        super(id, descricao, nome, nivelBateria, estadoOperacional);
 
         if (roboTransporte < 0) {
             throw new IllegalArgumentException(

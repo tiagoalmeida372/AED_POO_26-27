@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 /**
  * Representa um artefacto encontrado no labirinto.
@@ -7,11 +7,9 @@ package edu.ufp.inf.poo.robolabyrinth.modelo;
  * Esta classe serve de base aos diferentes tipos
  * de artefactos.
  */
-public class Artefacto {
+public class Artefacto extends Entidade {
 
     // Atributos
-    private final String id;
-    private String descricao;
     private double peso;
     private double valorCientifico;
 
@@ -23,10 +21,10 @@ public class Artefacto {
      * @param peso peso do artefacto
      * @param valorCientifico valor cientifico
      */
-    public Artefacto(String id, String descricao,
+    public Artefacto(int id, String descricao,
                      double peso, double valorCientifico) {
-
-        if (id == null || id.isBlank()) {
+        super(id, descricao);
+        if (id < 0 ) {
             throw new IllegalArgumentException("ID invalido.");
         }
 
@@ -37,21 +35,11 @@ public class Artefacto {
         validarPeso(peso);
         validarValor(valorCientifico);
 
-        this.id = id;
-        this.descricao = descricao;
         this.peso = peso;
         this.valorCientifico = valorCientifico;
     }
 
     // Getters
-
-    public String getId() {
-        return id;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
 
     public double getPeso() {
         return peso;

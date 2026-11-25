@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 import java.time.LocalDateTime;
 

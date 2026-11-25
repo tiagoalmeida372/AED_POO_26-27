@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 /**
  * Representa uma reliquia encontrada no labirinto.
@@ -20,10 +20,9 @@ public class Reliquia extends Artefacto {
      * @param valorCientifico valor cientifico
      * @param periodoHistorico periodo historico
      */
-    public Reliquia(String id, String descricao,
+    public Reliquia(int id, String descricao,
                     double peso, double valorCientifico,
                     String periodoHistorico) {
-
         super(id, descricao, peso, valorCientifico);
 
         if (periodoHistorico == null || periodoHistorico.isBlank()) {

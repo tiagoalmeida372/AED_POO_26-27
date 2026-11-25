@@ -1,5 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.modelo;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 /**
  * Representa um robo especializado na exploracao
@@ -21,12 +21,11 @@ public class RoboExplorador extends Robo {
      * @param estadoOperacional estado atual
      * @param alcanceSensores alcance dos sensores
      */
-    public RoboExplorador(String nome, String id,
+    public RoboExplorador(int id, String descricao, String nome,
                           double nivelBateria,
                           String estadoOperacional,
                           double alcanceSensores) {
-
-        super(nome, id, nivelBateria, estadoOperacional);
+        super(id, descricao, nome, nivelBateria, estadoOperacional);
 
         if (alcanceSensores <= 0) {
             throw new IllegalArgumentException(

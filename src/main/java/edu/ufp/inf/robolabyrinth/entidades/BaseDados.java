@@ -1,11 +1,5 @@
 
-package edu.ufp.inf.poo.robolabyrinth.dados;
-
-import edu.ufp.inf.poo.robolabyrinth.modelo.Robo;
-import edu.ufp.inf.poo.robolabyrinth.modelo.Artefacto;
-import edu.ufp.inf.poo.robolabyrinth.modelo.Sala;
-import edu.ufp.inf.poo.robolabyrinth.modelo.RegistoRecolha;
-import edu.ufp.inf.poo.robolabyrinth.estruturas.TabelaSimbolos;
+package edu.ufp.inf.robolabyrinth.entidades;
 
 import java.util.List;
 import java.util.Objects;
@@ -16,13 +10,13 @@ import java.util.Objects;
  * Gere as Tabelas de Simbolos das diferentes
  * entidades do sistema.
  */
-public class BaseDados {
+public class BaseDados implements GestaoEntidadesI, GestaoPesquisasEntidadesI {
 
-    // Tabelas de Simbolos
-    private final TabelaSimbolos<String, Robo> robos;
-    private final TabelaSimbolos<String, Artefacto> artefactos;
-    private final TabelaSimbolos<String, Sala> salas;
-    private final TabelaSimbolos<String, RegistoRecolha> registos;
+    // Tabelas de Simbolos - CRUD
+    private final TabelaSimbolos<Integer, Robo> robos;
+    private final TabelaSimbolos<Integer, Artefacto> artefactos;
+    private final TabelaSimbolos<Integer, Sala> salas;
+    private final TabelaSimbolos<Integer, RegistoRecolha> registos;
 
     /**
      * Construtor da base de dados.
@@ -75,7 +69,7 @@ public class BaseDados {
         artefactos.inserir(artefacto.getId(), artefacto);
     }
 
-    public Artefacto obterArtefacto(String id) {
+    public Artefacto obterArtefacto(int id) {
         return artefactos.obter(id);
     }
 
