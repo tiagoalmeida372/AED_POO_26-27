@@ -1,0 +1,161 @@
+
+=== R1: polimorfismo ===
+[OK]     Tipo do R1 -> RoboExplorador
+[OK]     Consumo do explorador em 100 m -> 5.0
+[OK]     Consumo do transporte com 40 kg em 100 m -> 14.0
+[OK]     Impacto de ReliquiaTecnologica -> 12.0
+[OK]     Impacto de CristalEnergetico -> 25.0
+[OK]     Impacto de MaterialRadioativo -> 74.0
+
+=== R1: carga ===
+[OK]     Peso da carga do R2 -> 17.0
+[OK]     Recusa exceder a capacidade (Não é possível carregar A5 em R2) -> true
+[OK]     A carga não mudou -> 17.0
+
+=== R1: validação ===
+[OK]     Recusa bateria de 120% (Bateria fora dos limites [0.0, 100.0]: 120.0) -> true
+[OK]     Recusa bateria NaN (Bateria fora dos limites [0.0, 100.0]: NaN) -> true
+[OK]     Recusa nome vazio (Nome é obrigatório) -> true
+[OK]     A bateria não mudou -> 50.0
+
+=== R2: operações da tabela de hash ===
+[OK]     Inserir -> true
+[OK]     Inserir ID repetido é recusado -> false
+[OK]     Obter devolve o mesmo objeto -> true
+[OK]     Editar -> true
+[OK]     Código depois de editar -> TST-99
+[OK]     Editar ID inexistente -> false
+[OK]     Listar -> [S9]
+[OK]     Remover -> true
+[OK]     Remover outra vez -> null
+[OK]     Tamanho final -> 0
+
+=== R2: listagem de todas as tabelas ===
+[OK]     Salas -> [S1, S2, S3, S4]
+         Sala[S3] LAB-02 zona=LABORATORIO segurança=5.0 perigo=6.5 detetada=2026-05-20
+         Sala[S2] LAB-01 zona=LABORATORIO segurança=3.0 perigo=4.0 detetada=2026-03-05
+         Sala[S4] CON-01 zona=CONTAMINADA segurança=5.0 perigo=9.5 detetada=2026-08-01
+         Sala[S1] ENT-01 zona=ENTRADA segurança=1.0 perigo=0.5 detetada=2026-01-10
+[OK]     Robôs -> [R1, R2, R3, R4]
+         RoboTransporte[R4] Mulato modelo=TR-900 bateria=75.0% versão=2026-09-01 estado=OPERACIONAL sala=S4 carga=40.0/300.0kg
+         RoboTransporte[R2] Mula modelo=TR-500 bateria=50.0% versão=2026-06-15 estado=OPERACIONAL sala=S2 carga=17.0/100.0kg
+         RoboExplorador[R1] Batedor modelo=EX-100 bateria=50.0% versão=2026-02-01 estado=OPERACIONAL sala=S1 sensor=30.0m
+         RoboExplorador[R3] Lince modelo=EX-200 bateria=15.0% versão=2025-11-30 estado=A_CARREGAR sala=S1 sensor=45.0m
+[OK]     Artefactos -> [A1, A2, A3, A4, A5]
+         CristalEnergetico[A2] Cristal azul peso=5.0kg valor=85.0 perigo=3.0 sala=- energia=40.0kWh
+         ReliquiaTecnologica[A5] Computador antigo peso=90.0kg valor=85.0 perigo=1.0 sala=S2 ano=1975
+         ReliquiaTecnologica[A1] Rádio antigo peso=12.0kg valor=60.0 perigo=0.0 sala=- ano=1938
+         MaterialRadioativo[A4] Barra de urânio peso=40.0kg valor=95.0 perigo=9.0 sala=- radiação=12.5mSv/h
+         CristalEnergetico[A3] Cristal vermelho peso=8.0kg valor=70.0 perigo=5.0 sala=S3 energia=90.0kWh
+[OK]     Estações -> [E1, E2]
+         EstacaoManutencao[E2] Oficina Sul sala=S3 potência=5.0 revisão=2026-07-01
+         EstacaoManutencao[E1] Oficina Norte sala=S1 potência=2.0 revisão=2026-04-01
+[OK]     Registos -> [M1, M2, M3]
+         RegistoMissao[M3] 2026-10-02T15:00 robô=R4 artefacto=A4 sala=S4 peso=40.0kg energia=20.0%
+         RegistoMissao[M2] 2026-10-01T10:30 robô=R2 artefacto=A2 sala=S2 peso=5.0kg energia=3.0%
+         RegistoMissao[M1] 2026-10-01T09:00 robô=R2 artefacto=A1 sala=S2 peso=12.0kg energia=5.0%
+
+=== R3: operações da Red-Black ===
+[OK]     Intervalo numa árvore vazia -> []
+[OK]     Listar por ordem, com dois pesos iguais -> [C, A, B]
+[OK]     Intervalo [10, 10] apanha os dois -> [A, B]
+[OK]     Intervalo ao contrário -> []
+[OK]     Editar -> true
+[OK]     Depois de editar, A muda de lugar -> [A, C, B]
+[OK]     Remover -> C
+[OK]     Depois de remover -> [A, B]
+
+=== R3 a) e b): robôs ===
+[OK]     Por ordem de bateria -> [R3, R1, R2, R4]
+[OK]     Por ordem de versão -> [R3, R1, R2, R4]
+[OK]     a) Bateria entre 20 e 60 -> [R1, R2]
+[OK]     a) Exploradores com bateria entre 20 e 60 -> [R1]
+[OK]     a) Transportes com versão a partir de julho -> [R4]
+[OK]     a) Só por data de versão, até março de 2026 -> [R3, R1]
+[OK]     b) Nome com "mula" -> [R2, R4]
+[OK]     b) Nome com "mula" e modelo TR-900 -> [R4]
+[OK]     b) A carregar -> [R3]
+[OK]     g) Capacidade a partir de 200 kg -> [R4]
+
+=== R3 c) e d): artefactos ===
+[OK]     Por ordem de valor -> [A1, A3, A2, A5, A4]
+[OK]     Por ordem de peso -> [A2, A3, A1, A4, A5]
+[OK]     Por ordem de perigo -> [A1, A5, A2, A3, A4]
+[OK]     c) Todos (polimórfica) -> [A1, A3, A2, A5, A4]
+[OK]     c) Cristais com perigo de 4 a 10 -> [A3]
+[OK]     c) Peso de 5 a 50 e valor de 80 a 100 -> [A2, A4]
+[OK]     c) Só por peso, de 8 a 40 -> [A3, A1, A4]
+[OK]     c) Só por perigo, a partir de 5 -> [A3, A4]
+[OK]     d) Descrição com "antigo" -> [A1, A5]
+[OK]     d) Relíquias "antigo" com valor mínimo 80 -> [A5]
+
+=== R3 e) e f): salas e estações ===
+[OK]     Por ordem de data -> [S1, S2, S3, S4]
+[OK]     Por ordem de perigo -> [S1, S2, S3, S4]
+[OK]     e) Laboratórios -> [S2, S3]
+[OK]     e) Segurança 5 detetadas a partir de junho -> [S4]
+[OK]     f) Código com "-01" -> [S1, S2, S4]
+[OK]     f) Código "lab", laboratório, perigo mínimo 5 -> [S3]
+[OK]     Estações por ordem de revisão -> [E1, E2]
+[OK]     Estações revistas a partir de junho -> [E2]
+
+=== R3 g): registos de missão ===
+[OK]     Por ordem temporal -> [M1, M2, M3]
+[OK]     Por ordem de energia -> [M2, M1, M3]
+[OK]     g) Recolhas de 1 de outubro -> [M1, M2]
+[OK]     g) Recolhas de material radioativo -> [M3]
+[OK]     g) Energia até 5% e pelo menos 10 kg -> [M1]
+
+=== R3: 2000 artefactos aleatórios ===
+[OK]     Diferenças em 200 pesquisas por intervalo -> 0
+[OK]     Problemas de consistência após 1000 edições -> 0
+
+=== R4: editar ===
+[OK]     Problemas de consistência -> []
+[OK]     Ordem por bateria depois de editar -> [R3, R2, R4, R1]
+[OK]     É o mesmo objeto na tabela e na árvore -> true
+[OK]     Edição inválida é recusada (Bateria fora dos limites [0.0, 100.0]: -1.0) -> true
+[OK]     O robô continua lá, com o valor anterior -> 99.0
+[OK]     Problemas de consistência -> []
+
+=== R4: deteção de inconsistências ===
+[OK]     Problema detetado -> [RoboExplorador R1 desatualizado no índice bateria]
+[OK]     Problemas de consistência -> []
+
+=== R4: remover robô ===
+[OK]     Remover R2 -> R2
+[OK]     Já não está na tabela -> null
+[OK]     Já não está na árvore -> [R3, R1, R4]
+[OK]     O artefacto que levava ficou na sala -> S2
+[OK]     Registos que restam -> [M3]
+[OK]     Linhas no ficheiro (robô e 2 registos) -> 3
+         2026-12-22T17:58:19 | RoboTransporte[R2] Mula modelo=TR-500 bateria=50.0% versão=2026-06-15 estado=OPERACIONAL sala=S2 carga=17.0/100.0kg
+         2026-12-22T17:58:19 | RegistoMissao[M2] 2026-10-01T10:30 robô=R2 artefacto=A2 sala=S2 peso=5.0kg energia=3.0%
+         2026-12-22T17:58:19 | RegistoMissao[M1] 2026-10-01T09:00 robô=R2 artefacto=A1 sala=S2 peso=12.0kg energia=5.0%
+[OK]     Remover outra vez -> null
+[OK]     Problemas de consistência -> []
+
+=== R4: remover artefacto ===
+[OK]     Carga do R2 -> [A2]
+[OK]     Por ordem de peso -> [A2, A3, A4, A5]
+[OK]     Problemas de consistência -> []
+
+=== R4: remover sala ===
+[OK]     Robô sem sala -> null
+[OK]     Artefacto sem sala -> null
+[OK]     Estações que restam -> 0
+[OK]     Entidades arquivadas (2 salas e 2 estações) -> 4
+[OK]     Problemas de consistência -> []
+
+=== R4: recolhas e referências inválidas ===
+[OK]     Explorador não transporta (Não é um robô de transporte registado: R1) -> true
+[OK]     Excede a capacidade (Capacidade de carga excedida: R2) -> true
+[OK]     Salas diferentes (O robô e o artefacto não estão na mesma sala) -> true
+[OK]     Bateria insuficiente (Bateria insuficiente: R2) -> true
+[OK]     ID de registo repetido (Já existe o registo M1) -> true
+[OK]     Bateria do R2 não mudou -> 50.0
+[OK]     Número de registos não mudou -> 3
+[OK]     Robô numa sala não registada (Sala não registada) -> true
+[OK]     Problemas de consistência -> []
+
+TOTAL: 104 passaram, 0 falharam

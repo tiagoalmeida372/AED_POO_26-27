@@ -11,9 +11,4 @@ module edu.ufp.inf.aed2_lp2_2324_students {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
-
-    //opens tells Java that the package can be used via Reflection by JavaFX
-    opens edu.ufp.inf.poo.p06_gui_javafx.helloword to javafx.fxml;
-    //exports tells Java that the package can be imported
-    exports edu.ufp.inf.poo.p06_gui_javafx.helloword;
 }
